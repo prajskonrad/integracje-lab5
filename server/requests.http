@@ -1,0 +1,44 @@
+### Testy API - wtyczka REST Client w VS Code
+
+@baseUrl = http://localhost:8000
+@apiKey = tajny-klucz-123
+
+### 1. Health check (bez autoryzacji)
+GET {{baseUrl}}/health
+
+### 2. Lista zamówień (wymaga klucza)
+GET {{baseUrl}}/orders
+X-API-KEY: {{apiKey}}
+
+### 3. Próba bez klucza -> 401
+GET {{baseUrl}}/orders
+
+### 4. Dodanie zamówienia
+POST {{baseUrl}}/orders
+Content-Type: application/json
+X-API-KEY: {{apiKey}}
+
+{
+  "customer": "Jan Kowalski",
+  "product": "Laptop",
+  "quantity": 3
+}
+
+### 5. Walidacja: ujemna ilość -> 422
+POST {{baseUrl}}/orders
+Content-Type: application/json
+X-API-KEY: {{apiKey}}
+
+{
+  "customer": "Anna Nowak",
+  "product": "Mysz",
+  "quantity": -1
+}
+
+### 6. Pojedyncze zamówienie
+GET {{baseUrl}}/orders/1
+X-API-KEY: {{apiKey}}
+
+### 7. Nieistniejące zamówienie -> 404
+GET {{baseUrl}}/orders/999
+X-API-KEY: {{apiKey}}

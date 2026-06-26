@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Wirtualne środowiska
+venv/
+.venv/
+env/
+
+# Zmienne środowiskowe (sekrety)
+.env
+
+# Lokalna baza / pliki danych
+*.db
+*.sqlite3
+
+# IDE / edytory
+.vscode/
+.idea/
+
+# System
+.DS_Store
