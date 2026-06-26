@@ -4,7 +4,7 @@ from tkinter import messagebox, ttk
 from api_client import ApiError, OrdersApiClient
 
 DEFAULT_BASE_URL = "http://localhost:8000"
-DEFAULT_API_KEY = "tajny-klucz-123"
+DEFAULT_API_KEY = "tajny_klucz"
 STATUSES = ["new", "processing", "shipped", "cancelled"]
 
 
